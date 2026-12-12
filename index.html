@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Ewidencji Dokumentacji</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+
+    <div id="login-overlay" class="overlay">
+        <div class="glass-card login-box">
+            <img src="logo.svg" alt="Logo" class="login-logo">
+            <h2>AUTORYZACJA</h2>
+            <div class="input-group">
+                <input type="password" id="login-input" placeholder="KOD DOSTĘPU">
+                <span id="toggle-password" class="toggle-eye">👁️</span>
+            </div>
+            <button onclick="checkLogin()" class="login-btn">ZALOGUJ DO SYSTEMU</button>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        <header>
+            <div class="header-left">
+                <h1 id="dynamic-category">KATEGORIA: ...</h1>
+                <div id="clock-display" class="system-clock">--:-- | --.--.----</div>
+            </div>
+
+            <div class="header-right">
+                <button id="theme-toggle" class="theme-switch">
+                    <div class="switch-circle"></div>
+                </button>
+                <div class="separator"></div>
+                <button id="structure-toggle" class="structure-toggle" type="button" onclick="toggleStructure()">STRUKTURA</button>
+                <img src="logo.svg" alt="Logo" class="header-logo">
+            </div>
+        </header>
+
+        <main>
+            <div id="search-bar-area" class="search-container">
+                <input type="text" id="search-input" onkeyup="filterButtons()" placeholder="🔍 Szukaj dokumentu lub artykułu...">
+            </div>
+
+            <section id="sec-sad" class="category glass-card" style="display: none;">
+                <h2 class="section-title">WYDZIAŁ SĄDOWNICTWA</h2>
+                <div class="buttons-grid">
+                    <a href="https://docs.google.com/document/d/1SMIb9u0nJPxd7O-L6UEHerhKqEqmXxajx_5Jv51VckY/edit?usp=sharing" target="_blank" class="btn-item">WOKANDA SĄDOWA (Art. 353 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1D80pHthk1_23MZxdYtngWIKk2xSeAZJQigswS5YRvuQ/edit?usp=sharing" target="_blank" class="btn-item">WYROK W IMIENIU RP (Art. 413 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1SsqeQht3MCr4_uEXm-xiSuvnpT0o6G8Vy3njrpOyRRo/edit?usp=sharing" target="_blank" class="btn-item">WEZWANIE ŚWIADKA (Art. 177 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1rnx8qTgCJchreJLHbARmuBQYOy3jTWtOzt8tUh4umQ8/edit?usp=sharing" target="_blank" class="btn-item">POWOŁANIE ŚWIADKA (Art. 193 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1bGdusab0RRwTzDaEIhszYLUGptuUTsI2YgvG3drh_zw/edit?usp=sharing" target="_blank" class="btn-item">LIST GOŃCZY (Art. 278 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/14Mc5O5r-O64RG1Y3cvnkQtkOlt6bgkQW1JCOkliLX2I/edit?usp=sharing" target="_blank" class="btn-item">AKT ZAWARCIA MAŁŻEŃSTWA (Art. 1 K.r.o.)</a>
+                </div>
+                </div>
+            </section>
+
+            <section id="sec-prokurator" class="category glass-card" style="display: none;">
+                <h2 class="section-title">PROKURATURA GENERALNA</h2>
+                <div class="buttons-grid">
+                    <a href="https://docs.google.com/document/d/1cL34Ckjzw-mGHLtcMlAj0TgGytzSBCi6ero4TX8rJ74/edit?usp=sharing" target="_blank" class="btn-item">WEZWANIE NA PRZESŁUCHANIE (Art. 129 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1DGMp6kaBWDaZcc1bLrjiJrfIO2dUFwWCFQRMJhtnuks/edit?usp=sharing" target="_blank" class="btn-item">NAKAZ OKAZANIA BODYCAM (Art. 217 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1nN082YCF5RXRLEALOY01kFS9KHkhfm1OAF6L7yg7850/edit?usp=sharing" target="_blank" class="btn-item">WEJŚCIE NA TEREN (Art. 220 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1hQu9vY1X_jmR0U34KMv2PVzsAbcWsrv4GBb7KI7CHmY/edit?usp=sharing" target="_blank" class="btn-item">NAKAZ PRZESZUKANIA (Art. 219 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1CzVXt9YzKlv--FtoTeRpbCJOFN-8fPzQqdF5E-rU3r4/edit?usp=sharing" target="_blank" class="btn-item">NAKAZ DOPROWADZENIA (Art. 247 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1WfRY9VXgOFRDfGRrmb9kolHd_mzIVkQyIWeqQ_4ta4E/edit?usp=sharing" target="_blank" class="btn-item">POSTĘPOWANIE KARNE (Art. 303 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/18Nf0JlPZ6YAH-I2PzKyMjjaZWYwKDHoAh5ErVxqsgeI/edit?usp=sharing" target="_blank" class="btn-item">POSTĘP. DYSCYPLINARNE (Art. 132 Pr. o Prok.)</a>
+                    <a href="https://docs.google.com/document/d/1aIIAz_n-8t04QPCrhc6FsRFAyIlNUfy2qQiiBUyq72I/edit?usp=sharing" target="_blank" class="btn-item">AKT OSKARŻENIA (Art. 331 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1y2jw9RLdvO0k2rXr3UATjCc0gkFa0tU3xo1f4-s-cbE/edit?usp=sharing" target="_blank" class="btn-item">NAKAZ ARESZTOWANIA (Art. 249 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/14-iXLqx4G51UHo0E63nUhSTmRb-6iBp7wRLcjzEvW8U/edit?usp=sharing" target="_blank" class="btn-item">UMORZENIE POSTĘPOWANIA (Art. 17 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1Kib3za2ac_0Tu9tMjv52R0qx8_noZ5aSjA3BgUueSPY/edit?usp=sharing" target="_blank" class="btn-item">PRZEDSTAWIENIE ZARZUTÓW (Art. 313 K.p.k.)</a>
+                </div>
+            </section>
+
+            <section id="sec-adwokat" class="category glass-card" style="display: none;">
+                <h2 class="section-title">IZBA ADWOKACKA</h2>
+                <div class="buttons-grid">
+                    <a href="https://docs.google.com/document/d/1uvdSp-gjvUPZpNBM6tHJwzUF5MQEBaJZJJulnoJqmrk/edit?usp=sharing" target="_blank" class="btn-item">WNIOSKI DOWODOWE (Art. 167 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1OdVb6v0_gFZCvdKUbiRWeM9eoYhCyoaQ-TmJtG9B-7M/edit?usp=sharing" target="_blank" class="btn-item">PISMO PROCESOWE (Art. 119 K.p.k.)</a>
+                    <a href="https://docs.google.com/document/d/1U3vl-OdlezU-fchh-m68TXbe2CNkHA3Jx5tWs7SPYKU/edit?usp=sharing" target="_blank" class="btn-item">SPRZECIW (Art. 506 K.p.k.)</a>
+                </div>
+            </section>
+
+            <section id="structure-view" class="structure-view glass-card" style="display:none;" aria-live="polite">
+                <div class="structure-heading">
+                    <div>
+                        <span class="eyebrow">KADRA I FUNKCJE</span>
+                        <h2 class="section-title">STRUKTURA ORGANIZACYJNA</h2>
+                    </div>
+                    <p class="structure-readonly">Widok informacyjny · bez możliwości edycji</p>
+                </div>
+                <div id="structure-content"></div>
+            </section>
+
+            <section id="admin-structure" class="admin-structure glass-card" style="display:none;">
+                <div class="admin-heading">
+                    <div>
+                        <span class="eyebrow">PANEL ADMINISTRACYJNY</span>
+                        <h2 class="section-title">EDYCJA STRUKTURY</h2>
+                    </div>
+                    <span class="admin-lock">DOSTĘP ADMINA</span>
+                </div>
+                <label class="admin-label" for="admin-structure-type">Wybierz jednostkę</label>
+                <select id="admin-structure-type" class="admin-select" onchange="renderAdminStructureEditor()">
+                    <option value="sad">Sąd</option>
+                    <option value="prokuratura">Prokuratura</option>
+                    <option value="adwokatura">Adwokatura</option>
+                </select>
+                <div id="admin-structure-editor"></div>
+                <div class="admin-actions">
+                    <button type="button" class="admin-save" onclick="saveStructure()">ZAPISZ STRUKTURĘ</button>
+                    <span id="admin-save-status" role="status"></span>
+                </div>
+            </section>
+
+            <section class="suggestion-area glass-card">
+                <h3>PROPOZYCJA WZORU</h3>
+                <div class="input-row">
+                    <input type="text" id="suggestion-input" placeholder="Wpisz nazwę brakującego wzoru...">
+                    <button class="send-btn" onclick="sendSuggestion()">WYŚLIJ</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="persistent-footer">
+        <span>by: krissvrr3</span>
+    </footer>
+
+    <script src="github-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
