@@ -107,7 +107,7 @@ async function sendSuggestion() {
     const input = document.getElementById('suggestion-input');
     const btn = document.querySelector('.send-btn');
     const text = input.value.trim();
-    const webhook = "https://discord.com/api/webhooks/1452474274605699164/kyy4x_YEzfJYfejw0KbnNbrpHOsuwfZ8O8C39V8rRzZ9LYOHt139MkOzcbUgK_iLNASu";
+    const webhook = "https://discord.com/api/webhooks/1581370170121785585/y_s6gTgshKGgReQ-BvX-N6VDPuvL1IhVvRdNQ5o3ZcC9aBzhLQ8Srh_xctpRkAeSFxuL";
     const categoryName = document.getElementById('dynamic-category').innerText.replace("KATEGORIA: ", "");
 
     if (!text) return;
