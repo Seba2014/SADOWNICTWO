@@ -91,7 +91,7 @@ async function checkLogin() {
     access[code].ids.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'block'; });
     document.getElementById('search-bar-area').style.display = 'block';
     const structureToggle = document.getElementById('structure-toggle');
-    structureToggle.style.display = access[code].structure ? 'inline-flex' : 'none';
+    structureToggle.style.display = 'inline-flex';
     if (isAdminSession) {
         document.getElementById('admin-structure').style.display = 'block';
         document.getElementById('admin-structure-type').value = 'sad';
@@ -104,11 +104,32 @@ async function checkLogin() {
 }
 
 function toggleStructure() {
+    const modal = document.getElementById('structure-modal');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    document.body.classList.add('modal-open');
     const view = document.getElementById('structure-view');
-    const isVisible = view.style.display !== 'none';
-    view.style.display = isVisible ? 'none' : 'block';
-    if (!isVisible && currentAccess?.structure) renderStructureView(currentAccess.structure);
+    const editor = document.getElementById('admin-structure');
+    if (isAdminSession) {
+        view.style.display = 'none';
+        editor.style.display = 'block';
+        renderAdminStructureEditor();
+    } else if (currentAccess?.structure) {
+        editor.style.display = 'none';
+        view.style.display = 'block';
+        renderStructureView(currentAccess.structure);
+    }
 }
+
+function closeStructure() {
+    const modal = document.getElementById('structure-modal');
+    if (modal) modal.style.display = 'none';
+    document.body.classList.remove('modal-open');
+}
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeStructure();
+});
 
 function renderStructureView(type) {
     const container = document.getElementById('structure-content');
