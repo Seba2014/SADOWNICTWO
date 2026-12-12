@@ -190,3 +190,23 @@ main { max-width: 1200px; margin: 40px auto; padding: 0 30px 100px 30px; }
 #admin-save-status{font-size:.72rem;color:#58c98b}
 #admin-save-status.status-error{color:#ff7777}
 @media(max-width:768px){.structure-heading,.admin-heading{align-items:flex-start;flex-direction:column}.structure-readonly{ text-align:left;margin:0}.admin-member-row{grid-template-columns:1fr}.admin-remove{justify-self:start}.structure-view,.admin-structure{padding:20px}}
+
+
+/* --- CENTRALNE OKNO STRUKTURY --- */
+body.modal-open{overflow:hidden}
+.structure-modal{position:fixed;inset:0;z-index:3000;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.structure-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
+.structure-modal-panel{position:relative;z-index:1;width:min(940px,100%);max-height:min(88vh,900px);overflow:auto;padding:30px;background:linear-gradient(145deg,rgba(26,32,43,.98),rgba(13,17,24,.98));border:1px solid rgba(120,165,230,.32);border-radius:16px;box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.06);animation:modalRise .22s ease-out}
+.structure-modal-topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.structure-modal-topbar h2{margin:0;color:var(--text);font-size:1.15rem;letter-spacing:2px;font-weight:900}
+.structure-close{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:rgba(255,255,255,.06);color:var(--text);font-size:1.8rem;line-height:1;cursor:pointer;transition:.2s}
+.structure-close:hover{background:#b83232;border-color:#b83232;color:#fff;transform:rotate(90deg)}
+.structure-modal .structure-view,.structure-modal .admin-structure{padding:0;margin:0;background:transparent;border:0;backdrop-filter:none}
+.structure-modal .structure-heading,.structure-modal .admin-heading{display:none}
+.structure-modal .structure-role{max-width:760px;padding:22px 24px;border-radius:10px;background:linear-gradient(120deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.structure-modal .structure-role-top{border-color:rgba(105,157,245,.58);background:linear-gradient(120deg,rgba(55,105,190,.2),rgba(255,255,255,.025))}
+.structure-modal .structure-role-head h3{font-size:.98rem;letter-spacing:.8px}
+.structure-modal .structure-person{border-radius:8px;background:rgba(5,9,16,.32);padding:14px 16px}
+.structure-modal .structure-connector{height:28px;background:linear-gradient(to bottom,rgba(100,155,240,.85),rgba(100,155,240,.08))}
+@keyframes modalRise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.structure-modal{padding:10px}.structure-modal-panel{padding:19px 15px;max-height:94vh;border-radius:12px}.structure-modal-topbar h2{font-size:.95rem}.structure-modal .structure-role{padding:17px 14px}.structure-modal .structure-role-head{align-items:flex-start;flex-direction:column;gap:8px}}
